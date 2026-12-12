@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="locked">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f1d1f">
+  <meta name="description" content="Northline Migration follows the snow geese from the Arctic to the southern lakes.">
+  <title>Northline Migration</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{
+      "three":"./node_modules/three/build/three.module.js",
+      "three/addons/":"./node_modules/three/examples/jsm/",
+      "gsap":"./node_modules/gsap/index.js",
+      "gsap/":"./node_modules/gsap/",
+      "lenis":"./node_modules/lenis/dist/lenis.mjs"
+    }}
+  </script>
+  <script type="module" src="./src/main.mjs"></script>
+</head>
+<body>
+  <div class="fixed" id="loader">
+    <div class="meter">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" stroke-opacity=".18"/>
+        <circle cx="50" cy="50" r="48" id="arc"/>
+      </svg>
+      <span id="percent" role="progressbar" aria-label="Loading Northline Migration" aria-valuenow="0">0%</span>
+    </div>
+    <button type="button" class="caps" id="enable">Click anywhere to enable audio</button>
+    <div id="error" role="alert" hidden>
+      <p></p>
+      <button class="pill" onclick="location.reload()">Try again</button>
+    </div>
+    <noscript>Enable JavaScript to explore Northline Migration.</noscript>
+  </div>
+
+  <canvas class="fixed" id="view" aria-hidden="true"></canvas>
+  <header class="fixed" inert>
+    <a class="brand" href="#sky" aria-label="Northline Migration, return to the sky">
+      <svg viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 36C8 27 1 21 6 10 8 5 13 2 17 1c6 10-2 23-5 30M12 36l2-23m-1 9L6 17m6 10-5-4m6-5 5-4"/>
+      </svg>
+      <span>Northline<br>Migration</span>
+    </a>
+    <div class="hairline"></div>
+    <nav class="chapters caps" aria-label="Chapters">
+      <a href="#sky">The Sky</a><a href="#birds">The Birds</a><a href="#journey">The Journey</a>
+    </nav>
+    <button class="round" type="button" id="open" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <dialog id="menu" aria-label="Navigation">
+      <nav aria-label="All chapters">
+        <a href="#sky">The Sky</a><a href="#birds">The Birds</a><a href="#journey">The Journey</a>
+      </nav>
+      <button class="round" type="button" id="close" aria-label="Close menu">✕</button>
+    </dialog>
+    <button class="round" type="button" id="sound" aria-pressed="false" aria-label="Wind sound"><i></i><i></i><i></i></button>
+  </header>
+
+  <div id="prompt" class="caps">Scroll to explore</div>
+  <div class="fixed layer" id="sky-ui">
+    <div class="block" id="landing">
+      <div class="inner">
+        <h1>Ten thousand miles<br>on white wings</h1>
+        <p class="caps kicker">Follow the great migration</p>
+      </div>
+    </div>
+    <div class="block" id="intro">
+      <div class="inner"><p>Every autumn the snow geese leave the Arctic and fly south in flocks so large they turn the sky white.</p></div>
+    </div>
+  </div>
+  <div class="fixed layer" id="birds-ui">
+    <div class="block" id="project">
+      <div class="inner">
+        <h2>Introducing<br>Northline Migration</h2>
+        <p class="subtitle">Tracking the great flyways</p>
+        <p class="copy">A five-year study that follows the snow geese from the Arctic tundra to the southern lakes, one flock at a time.</p>
+        <div class="actions"><a class="pill" href="#journey">The Journey</a></div>
+      </div>
+    </div>
+    <div class="block side" id="flyways">
+      <div class="inner">
+        <h2>We will follow<br>three flyways</h2>
+        <p class="copy">From the Arctic coast to the southern wetlands, small tags will map every stop the flocks make on their way south.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fixed layer" id="dawn-ui">
+    <div class="block" id="capture">
+      <div class="inner"><h2>What the ice<br>remembers</h2></div>
+    </div>
+    <div class="block side" id="ice">
+      <div class="inner">
+        <h2>It starts with<br>ice crystals</h2>
+        <p class="copy">Each winter the lake freezes in thin layers. The crystals hold a record of the cold, and of the open water the geese depend on.</p>
+      </div>
+    </div>
+    <div id="lens">
+      <div id="scope">
+        <svg viewBox="0 0 300 300" fill="none" stroke="currentColor" aria-hidden="true">
+          <path id="cross" d="M118 150h14m36 0h14M150 118v14m0 36v14"/>
+          <circle id="outer" cx="150" cy="150" r="149" stroke-dasharray="460 20 2 20"/>
+          <circle id="inner" cx="150" cy="150" r="138" stroke-width=".7" opacity=".6" stroke-dasharray="2 6"/>
+        </svg>
+        <div id="label" class="caps">Ice crystals<span>200x zoom</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="fixed layer" id="journey-ui">
+    <div class="block side" id="formation">
+      <div class="inner">
+        <h2>Geese fly in<br>perfect formation</h2>
+        <p class="copy">Flying in a V saves each bird energy. They take turns at the front, so the whole flock can cover a thousand miles in a day.</p>
+      </div>
+    </div>
+    <div class="block" id="finish">
+      <div class="inner">
+        <h2>Follow the migration<br>with us</h2>
+        <div class="actions">
+          <a class="pill" href="#sky">The Sky</a><a class="pill" href="#birds">The Birds</a><a class="pill" href="#journey">The Journey</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main aria-hidden="true">
+    <section id="sky"></section>
+    <section id="birds"></section>
+    <section></section>
+    <section id="journey"></section>
+  </main>
+  <svg id="film-pointer" viewBox="0 0 46 51" aria-hidden="true">
+    <path d="M1.5 1.5 43 24 25 28 20 48Z" fill="#fff" stroke="#0e0d0f" stroke-width="3.25" stroke-linejoin="round"/>
+  </svg>
+</body>
+</html>

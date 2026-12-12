@@ -1,0 +1,21 @@
+{
+  "name": "northline-migration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "render": "node tools/render.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/exo-2": "^5.2.5",
+    "gsap": "3.12.5",
+    "lenis": "1.1.13",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "playwright": "1.63.0"
+  }
+}
